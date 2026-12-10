@@ -128,3 +128,15 @@ ul.facts b{color:var(--ink)}
   section{margin-bottom:64px}
   td:first-child{white-space:normal}
 }
+
+/* ---------- domain index ---------- */
+.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.domain{padding:18px 18px 6px 0;border-top:2px solid transparent}
+.domain + .domain{padding-left:18px;border-left:1px solid var(--line)}
+.domain:hover{border-top-color:var(--accent)}
+.domain .d-num{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.domain h3{font-family:var(--serif);font-size:18px;font-weight:500;margin:6px 0 8px;line-height:1.4}
+.domain h3 a{color:var(--ink)}
+.domain h3 a:hover{color:var(--accent);text-decoration:none}
+.domain p{font-size:14px;margin:0;line-height:1.65}
+@media (max-width:860px){.domains{grid-template-columns:1fr}.domain + .domain{padding-left:0;border-left:none;border-top:1px solid var(--line)}}

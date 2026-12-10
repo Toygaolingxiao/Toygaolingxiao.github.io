@@ -10,15 +10,32 @@ import photos from '../data/photos.json';
     <section id="about">
       <div class="sec-head"><span class="num">01.</span><h2>About</h2></div>
       <p class="lede">I build production-oriented AI for semiconductor manufacturing.</p>
-      <p>For <strong>7.25 years at Sony Semiconductor Manufacturing</strong>, I built manufacturing execution systems (MES) and an AI scheduling system for fab operations — work that received a <strong>Department Manager Award (AI/DX)</strong>. Today I am a <strong>Senior Consultant at BayCurrent Consulting</strong>, where I lead the architecture design of a retail POS system renewal (a POS system built in C# around finite-state-machine design).</p>
+      <p>For <strong>7.25 years at Sony Semiconductor Manufacturing</strong>, I built manufacturing execution systems (MES) and an AI scheduling system for fab operations — work that received a <strong>Department Manager Award (AI/DX)</strong>. Today I am a <strong>Senior Consultant at BayCurrent Consulting</strong>, where I lead the architecture design of a retail POS system renewal.</p>
       <p>My working rule is simple: <strong>AI earns its place by measurement, not by demo.</strong> Every AI component I ship is benchmarked against a rule-based baseline on the same data. Where it wins, it stays. Where it loses, it moves to explaining — and the losses are published too.</p>
       <p class="photo-note">Off the fab floor, I photograph landscapes — a sideline. Most of my frames are still of Nagasaki, where I lived for years.</p>
+      <div class="domains">
+        <div class="domain">
+          <div class="d-num">Domain 01</div>
+          <h3><a href="#flagship">Manufacturing AI &amp; production planning</a></h3>
+          <p>7.25 years of fab MES and AI scheduling. Flagship ResiliMES-AI, and chairs the SAP PP × APS/MES Sub-WG.</p>
+        </div>
+        <div class="domain">
+          <div class="d-num">Domain 02</div>
+          <h3><a href="#baycurrent">AI agent verification &amp; operations</a></h3>
+          <p>AI review Skill handed over to the client-side platform; now leading an automatic development agent.</p>
+        </div>
+        <div class="domain">
+          <div class="d-num">Domain 03</div>
+          <h3><a href="#baycurrent">Business-system architecture</a></h3>
+          <p>Leads architecture design for a retail POS renewal; five SAP certifications and an ERP study-support tool rolled out to the group.</p>
+        </div>
+      </div>
     </section>
 
     <section id="flagship">
       <div class="sec-head"><span class="num">02.</span><h2>Flagship — ResiliMES-AI</h2></div>
       <p class="lede">Right-click a bar — or an idle gap — on a fab Gantt chart and ask “why?”.</p>
-      <p>A fab schedule spans <strong>1,313 tools, 2,113 lots and 264 Q-time constraints</strong>. Nobody can read it end to end, so floor leads override it from experience — most often by filling an idle gap that was, in fact, protecting a downstream Q-time window. ResiliMES-AI puts the answer on the chart itself: a rule kernel makes every decision and records its reasons; the AI only explains, and every number in its answer is fact-checked by code. Built for the Open Agent Hackathon 2026, Track 02 — “The Agent That Can Explain Why”.</p>
+      <p>A fab schedule spans <strong>1,313 tools, 2,113 lots and 264 Q-time constraints</strong>. An idle gap on that chart is often a deliberate decision protecting a downstream Q-time window — but nothing on the chart says so. ResiliMES-AI records the reason behind every decision and answers on the chart itself: a rule kernel decides, the AI drafts the explanation, and code checks every number in it. Built for the Open Agent Hackathon 2026, Track 02 — “The Agent That Can Explain Why”.</p>
       <figure class="flagship-card">
         <div class="shot">
           <div class="step">1 — Right-click a bar or gap</div>
@@ -48,7 +65,7 @@ import photos from '../data/photos.json';
       <div class="sec-head"><span class="num">03.</span><h2>Works</h2></div>
       <div class="work">
         <h3><a href="https://komesomme.jp">KomeSomme | 侍米師</a> <span class="tag">Live</span></h3>
-        <p>An atlas of Japanese rice brands by flavour: pick today's bowl by dish, mood, or pairing. The first cell of the Somme Matrix.</p>
+        <p>An atlas of Japanese rice brands by flavour — a working site with a variety library, flavour map, and purchase links, built and operated solo.</p>
       </div>
       <div class="work">
         <h3><a href="https://if-that-year.pages.dev/">If That Year （如果那年）</a> <span class="tag">Live</span></h3>
@@ -62,59 +79,40 @@ import photos from '../data/photos.json';
         <h3>pmo-kit <span class="tag grey">Public</span></h3>
         <p>A local-first PMO workbench: one human-readable <i>project-plan.json</i> drives WBS, progress, RAID, and issues — and renders client-ready HTML, CSV, Mermaid Gantt charts, and weekly status drafts.</p>
       </div>
-      <div class="work">
-        <h3>Sprout <span class="tag grey">Also built</span></h3>
-        <p>A shared checklist PWA for couples, from fertility preparation through childcare — staged tasks and shared family progress in Japanese, Chinese, and English.</p>
-      </div>
-    </section>
-
-    <section id="matrix">
-      <div class="sec-head"><span class="num">04.</span><h2>Somme Matrix</h2></div>
-      <p>One atlas skeleton — a flavour map, a variety library, and an “ask the sommelier” guide — reused across the specialities of Japan.</p>
-      <div class="matrix">
-        <div class="cell"><div class="big">🍚</div><div class="name">Rice</div><div class="st">Live</div></div>
-        <div class="cell planned"><div class="big">🍶</div><div class="name">Sake</div><div class="st">Planned</div></div>
-        <div class="cell planned"><div class="big">🥃</div><div class="name">Japanese Whisky</div><div class="st">Planned</div></div>
-        <div class="cell planned"><div class="big">🍑</div><div class="name">Peach</div><div class="st">Planned</div></div>
-        <div class="cell planned"><div class="big">🐄</div><div class="name">Wagyu</div><div class="st">Planned</div></div>
-      </div>
     </section>
 
     <section id="writing">
-      <div class="sec-head"><span class="num">05.</span><h2>Writing</h2></div>
+      <div class="sec-head"><span class="num">04.</span><h2>Writing</h2></div>
       <p style="font-size:15px">Essays in Japanese on note, as <b>高江 Takae</b> — production planning, AI agents, and how AI work gets verified.</p>
       <ul class="facts">
         <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a> — one diagram for the SAP PP / APS / MES boundary; launch essay of the 『生産計画』 magazine (Nov 2026)</li>
         <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a> — the AI review Skill, part 2: the real work starts after acceptance (Nov 2026)</li>
         <li><a href="https://note.com/toy_takae/n/n9e75e7a514fd">「いい感じにレビューして」で、AIレビューは動かない</a> — designing an AI design-review Skill (Nov 2026)</li>
         <li><a href="https://note.com/toy_takae/n/na77cb6790c83">AI4体と人間1人で円卓を開いたら、「全会一致」にはならなかった</a> — four AIs and one human at a roundtable (Nov 2026)</li>
-        <li><a href="https://note.com/toy_takae/n/n89b97e2dbcc5">ふるさと納税で「米」を選ぶ前に、決めておきたい3つのこと</a> — choosing rice with the hometown-tax donation (Nov 2026)</li>
         <li><a href="https://note.com/toy_takae/n/nfd49663b501a">製造業のAIエージェントに必要なのは、賢さより「止まれること」だ</a> — a manufacturing AI agent needs to be able to stop (Nov 2026)</li>
       </ul>
     </section>
 
     <section id="experience">
-      <div class="sec-head"><span class="num">06.</span><h2>Experience</h2></div>
+      <div class="sec-head"><span class="num">05.</span><h2>Experience</h2></div>
       <div class="honours-group">
         <div class="honours-label">Selected results</div>
         <ul class="facts">
           <li>AI scheduler, Sony — 24-hour simulation cut from <b>20+ minutes</b> to <b>under 5</b>; constraint core from <b>~2 hours</b> to <b>3.7 seconds</b> (Rust)</li>
           <li>Lithography standalone programme — operating efficiency <b>×3</b>, delivered without delay (sub-leader, up to 30 people)</li>
           <li>Joint task force with a global semiconductor maker — lead time <b>−25%</b>, daily output <b>+61%</b></li>
-          <li>Department Manager Award (AI/DX) and High Performance Rewards, 2026; top performance rating three years running</li>
         </ul>
       </div>
-      <div class="xp">
+      <div class="xp" id="baycurrent">
         <div class="when">Jul 2026 – Present</div>
         <h3>BayCurrent Consulting — Senior Consultant</h3>
         <ul class="facts">
           <li>Completed an SAP S/4HANA catch-up on joining, earning five SAP certifications (production planning, procurement, sales, ABAP development, and Activate project management) in about two months.</li>
-          <li>Designed, built, and rolled out a generative-AI study-support tool to the ERP group (several dozen members), directly supporting members' certification passes.</li>
-          <li>Designed and built an AI design-review agent for large-scale business systems — every citation in its reports is machine-checked against the source text. It passed acceptance testing (205 automated tests), entered internal trial in November 2026, and was formally handed over to the client-side AI review platform in December 2026 (only the need/no-need judgement is embedded in the internal tooling; the Skill runs independently, and rule maintenance stays with his team).</li>
+          <li>Designed, built, and rolled out a generative-AI study-support tool to the ERP group (several dozen members), used by group members preparing for their certifications.</li>
+          <li>Designed and built an AI design-review agent for large-scale business systems — every citation in its reports is machine-checked against the source text. It passed acceptance testing (205 automated tests), entered internal trial in November 2026, and was formally handed over to the client-side AI review platform in December 2026 (only the need/no-need judgement is embedded in the internal tooling; the Skill runs independently, and rule maintenance stays with my team).</li>
           <li>Since December 2026, leads the design and implementation of an automatic development agent that investigates, fixes, tests, and reviews issues, with human approval as the final step; proposed to the client side and well received, including potential application to feature-improvement development on the current system.</li>
-          <li>Chairs an internal Sub-WG studying the functional boundary and data-synchronisation model between SAP PP and APS/MES, sharing manufacturing-domain knowledge within the company.</li>
-          <li>Since October 2026, leads the overall architecture design of a retail POS system renewal — including a redesign of its data integration and the design of a test-automation AI agent (C# / Python).</li>
-          <li>The POS system is developed in C#, with finite-state-machine design at its core.</li>
+          <li>Chairs an internal Sub-WG studying the functional boundary and data-synchronisation model between SAP PP and APS/MES.</li>
+          <li>Since October 2026, leads the overall architecture design of a retail POS system renewal — including a redesign of its data integration and the design of a test-automation AI agent. The system is built in C# around finite-state-machine design (C# / Python).</li>
         </ul>
       </div>
       <div class="xp">
@@ -178,7 +176,7 @@ import photos from '../data/photos.json';
     </section>
 
     <section id="photography">
-      <div class="sec-head"><span class="num">07.</span><h2>Photography</h2></div>
+      <div class="sec-head"><span class="num">06.</span><h2>Photography</h2></div>
       <figure class="photo-main"><img src={photos["tram-signature"]} alt="Nagasaki tram in snow — photograph by Lingxiao Gao (Takae_lx)"><figcaption>Nagasaki, in winter · Runner-up Grand Prize, Nagasaki 'Omotenashi' Photo Contest. © Lingxiao Gao (Takae_lx)</figcaption></figure>
       <div class="photo-grid">
         <figure class="photo-item"><img src={photos["crescent-lighthouse"]} alt="Crescent Moon Lighthouse — Nagasaki"><figcaption>Crescent Moon Lighthouse — Nagasaki</figcaption></figure>
@@ -187,12 +185,6 @@ import photos from '../data/photos.json';
         <figure class="photo-item"><img src={photos["nagasaki-night-ferry"]} alt="Fireworks over the Port — Nagasaki"><figcaption>Fireworks over the Port — Nagasaki</figcaption></figure>
         <figure class="photo-item"><img src={photos["strawberry-moon-lighthouse"]} alt="Strawberry Moon &amp; Lighthouse — Nagasaki"><figcaption>Strawberry Moon &amp; Lighthouse — Nagasaki</figcaption></figure>
         <figure class="photo-item"><img src={photos["meganebashi-hydrangea"]} alt="Hydrangeas at Meganebashi — Nagasaki"><figcaption>Hydrangeas at Meganebashi — Nagasaki</figcaption></figure>
-        <figure class="photo-item"><img src={photos["moon-road-isahaya"]} alt="Full-Moon Road Home — Isahaya"><figcaption>Full-Moon Road Home — Isahaya</figcaption></figure>
-        <figure class="photo-item"><img src={photos["nabegataki-falls"]} alt="Nabegataki Falls — Kumamoto"><figcaption>Nabegataki Falls — Kumamoto</figcaption></figure>
-        <figure class="photo-item"><img src={photos["tram-sakura"]} alt="Tram &amp; Sakura — Nagasaki"><figcaption>Tram &amp; Sakura — Nagasaki</figcaption></figure>
-        <figure class="photo-item"><img src={photos["tokyo-station-mirror"]} alt="The City's Mirror — Marunouchi, Tokyo · αcafe Special Contest: Silver (Vehicles)"><figcaption>The City's Mirror — Marunouchi, Tokyo · αcafe Special Contest: Silver (Vehicles)</figcaption></figure>
-        <figure class="photo-item"><img src={photos["tokyo-station-plaza"]} alt="Tokyo Station Plaza — Tokyo"><figcaption>Tokyo Station Plaza — Tokyo</figcaption></figure>
-        <figure class="photo-item"><img src={photos["tokyo-skytree-dusk"]} alt="Tokyo at Dusk — Tokyo · TAMRON Photo Contest: Bronze"><figcaption>Tokyo at Dusk — Tokyo · TAMRON Photo Contest: Bronze</figcaption></figure>
       </div>
       <div class="photo-honours">
         <div class="honours-group">
@@ -208,7 +200,7 @@ import photos from '../data/photos.json';
     </section>
 
     <section id="contact">
-      <div class="sec-head"><span class="num">08.</span><h2>Contact</h2></div>
+      <div class="sec-head"><span class="num">07.</span><h2>Contact</h2></div>
       <p>The fastest way to reach me is GitHub.</p>
       <a class="cta" href="https://github.com/Toygaolingxiao">github.com/Toygaolingxiao</a>
     </section>
