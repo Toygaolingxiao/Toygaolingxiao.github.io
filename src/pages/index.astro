@@ -3,119 +3,57 @@ import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import photos from '../data/photos.json';
 ---
-<Base lang="en" title="高凌霄 — AI & Smart Manufacturing" description="I help semiconductor fab teams make their schedules explainable — rules decide, AI explains. Flagship: ResiliMES-AI.">
+<Base lang="en" title="高凌霄 — AI & Smart Manufacturing" description="Lingxiao Gao — manufacturing production systems, AI-agent verification, and business-system architecture. Rules decide, AI explains.">
 <div class="layout">
   <Sidebar lang="en" />
   <main>
-    <section id="about">
-      <div class="sec-head"><span class="num">01.</span><h2>About</h2></div>
-      <p class="lede">I build production-oriented AI for semiconductor manufacturing.</p>
-      <p>For <strong>7.25 years at Sony Semiconductor Manufacturing</strong>, I built manufacturing execution systems (MES) and an AI scheduling system for fab operations — work that received a <strong>Department Manager Award (AI/DX)</strong>. Today I am a <strong>Senior Consultant at BayCurrent Consulting</strong>, where I lead the architecture design of a retail POS system renewal.</p>
-      <p>My working rule is simple: <strong>AI earns its place by measurement, not by demo.</strong> Every AI component I ship is benchmarked against a rule-based baseline on the same data. Where it wins, it stays. Where it loses, it moves to explaining — and the losses are published too.</p>
-      <p class="photo-note">Off the fab floor, I photograph landscapes — a sideline. Most of my frames are still of Nagasaki, where I lived for years.</p>
-      <div class="domains">
-        <div class="domain">
-          <div class="d-num">Domain 01</div>
-          <h3><a href="#flagship">Manufacturing AI &amp; production planning</a></h3>
-          <p>7.25 years of fab MES and AI scheduling. Flagship ResiliMES-AI, and chairs the SAP PP × APS/MES Sub-WG.</p>
-        </div>
-        <div class="domain">
-          <div class="d-num">Domain 02</div>
-          <h3><a href="#baycurrent">AI agent verification &amp; operations</a></h3>
-          <p>AI review Skill handed over to the client-side platform; now leading an automatic development agent.</p>
-        </div>
-        <div class="domain">
-          <div class="d-num">Domain 03</div>
-          <h3><a href="#baycurrent">Business-system architecture</a></h3>
-          <p>Leads architecture design for a retail POS renewal; five SAP certifications and an ERP study-support tool rolled out to the group.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="flagship">
-      <div class="sec-head"><span class="num">02.</span><h2>Flagship — ResiliMES-AI</h2></div>
-      <p class="lede">Right-click a bar — or an idle gap — on a fab Gantt chart and ask “why?”.</p>
-      <p>A fab schedule spans <strong>1,313 tools, 2,113 lots and 264 Q-time constraints</strong>. An idle gap on that chart is often a deliberate decision protecting a downstream Q-time window — but nothing on the chart says so. ResiliMES-AI records the reason behind every decision and answers on the chart itself: a rule kernel decides, the AI drafts the explanation, and code checks every number in it. Built for the Open Agent Hackathon 2026, Track 02 — “The Agent That Can Explain Why”.</p>
-      <figure class="flagship-card">
-        <div class="shot">
-          <div class="step">1 — Right-click a bar or gap</div>
-          <img src={photos["gantt-menu"]} alt="ResiliMES-AI Gantt chart with right-click investigation menu">
-          <figcaption>Right-click works on the time axis too.</figcaption>
-        </div>
-        <div class="shot">
-          <div class="step">2 — The explanation panel, every number fact-checked</div>
-          <img src={photos["gantt-panel"]} alt="ResiliMES-AI investigation panel with the fact-checked explanation">
-          <figcaption>The answer comes from the scheduler's own decision record — the AI only drafts the wording.</figcaption>
-        </div>
-        <table>
-          <tr><th>Test</th><th>Measured result</th></tr>
-          <tr><td>Fill the gaps</td><td>Filling all 6,864 deliberate idle gaps in a 48 h run raises avoidable Q-time violations from <b>23 → 42</b>. The gaps are decisions, not waste.</td></tr>
-          <tr><td>Shift-note extraction</td><td>AI-extracted shift notes cut avoidable Q-time violations <b>17 → 14</b> — matching the gold-standard events, with <b>0 new violations</b>.</td></tr>
-          <tr><td>Remove the AI</td><td>Removing Nemotron leaves the schedule <b>unchanged</b>: 0 AI calls in the default run. The AI never writes the schedule.</td></tr>
-          <tr><td>AI duty officer</td><td>Under factory trigger settings, the AI escalation path fired <b>0 times</b> — the rule kernel handled every anomaly.</td></tr>
-          <tr><td>Explainer accuracy</td><td>Right-click explainer — named the cause in <b>11 of 12</b> cases; only <b>1 of 12</b> suggested levers survived re-simulation.</td></tr>
-        </table>
-        <div class="links-row">
-          <a href="https://github.com/Toygaolingxiao/ResiliMES-AI">GitHub repository ↗</a>
-        </div>
-      </figure>
-    </section>
-
-    <section id="works">
-      <div class="sec-head"><span class="num">03.</span><h2>Works</h2></div>
-      <div class="work">
-        <h3><a href="https://komesomme.jp">KomeSomme | 侍米師</a> <span class="tag">Live</span></h3>
-        <p>An atlas of Japanese rice brands by flavour — a working site with a variety library, flavour map, and purchase links, built and operated solo.</p>
-      </div>
-      <div class="work">
-        <h3><a href="https://if-that-year.pages.dev/">If That Year （如果那年）</a> <span class="tag">Live</span></h3>
-        <p>A browser life-simulation game about the road not taken — live one life, then see the parallel life that might have been.</p>
-      </div>
-      <div class="work">
-        <h3>Schedule_Viewer <span class="tag grey">v7.16.1 · Case study in preparation</span></h3>
-        <p>A Django + Rust platform for visualising, analysing, and constraint-checking AI scheduler output — Gantt charts, schedule analysis, KPI dashboards. The direct predecessor of ResiliMES-AI's Gantt. (Private repository.)</p>
-      </div>
-      <div class="work">
-        <h3>pmo-kit <span class="tag grey">Public</span></h3>
-        <p>A local-first PMO workbench: one human-readable <i>project-plan.json</i> drives WBS, progress, RAID, and issues — and renders client-ready HTML, CSV, Mermaid Gantt charts, and weekly status drafts.</p>
-      </div>
-    </section>
-
-    <section id="writing">
-      <div class="sec-head"><span class="num">04.</span><h2>Writing</h2></div>
-      <p style="font-size:15px">Essays in Japanese on note, as <b>高江 Takae</b> — production planning, AI agents, and how AI work gets verified.</p>
-      <ul class="facts">
-        <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a> — one diagram for the SAP PP / APS / MES boundary; launch essay of the 『生産計画』 magazine (Nov 2026)</li>
-        <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a> — the AI review Skill, part 2: the real work starts after acceptance (Nov 2026)</li>
-        <li><a href="https://note.com/toy_takae/n/n9e75e7a514fd">「いい感じにレビューして」で、AIレビューは動かない</a> — designing an AI design-review Skill (Nov 2026)</li>
-        <li><a href="https://note.com/toy_takae/n/na77cb6790c83">AI4体と人間1人で円卓を開いたら、「全会一致」にはならなかった</a> — four AIs and one human at a roundtable (Nov 2026)</li>
-        <li><a href="https://note.com/toy_takae/n/nfd49663b501a">製造業のAIエージェントに必要なのは、賢さより「止まれること」だ</a> — a manufacturing AI agent needs to be able to stop (Nov 2026)</li>
-      </ul>
-    </section>
-
+ <section id="about">
+<div class="sec-head"><span class="num">01.</span><h2>About</h2></div>
+<p class="lede">I have spent most of my career building production systems on the manufacturing side.</p>
+<p>At <strong>Sony Semiconductor Manufacturing</strong> for <strong>7.25 years</strong>, I worked on MES development and operations (2019–2025) and then on an AI scheduling system (2025–2026); the work received a <strong>Department Manager Award (AI/DX)</strong>. I am now a <strong>Senior Consultant at BayCurrent Consulting</strong>, working on the architecture design of a retail POS system renewal.</p>
+<p>In 2026, I moved into consulting to work across production planning, business-system architecture, and AI-agent verification, rather than within a single manufacturing site.</p>
+<p>Alongside the POS work, I designed and built an AI review Skill for business-system design reviews and handed it over to the client-side AI review platform in December 2026. An automatic development agent is currently in design and implementation.</p>
+<p>Where AI belongs in a system should be decided by measurement, not by demo. Benchmark it against a rule-based baseline on the same data; where it does not hold up, let it explain rather than decide. That is the principle I design by.</p>
+<div class="domains">
+<div class="domain">
+<div class="d-num">Domain 01 · Professional experience</div>
+<h3><a href="#sony-experience">Manufacturing production planning</a></h3>
+<p>Sony MES (2019–2025) and AI scheduling (2025–2026). Chairs an internal SAP PP × APS/MES Sub-WG. Personal research: ResiliMES-AI.</p>
+</div>
+<div class="domain">
+<div class="d-num">Domain 02 · Delivered + in progress</div>
+<h3><a href="#ai-agent-evidence">AI-agent design &amp; verification</a></h3>
+<p>AI review Skill handed over in December 2026. Automatic development agent in design and implementation.</p>
+</div>
+<div class="domain">
+<div class="d-num">Domain 03 · Current work</div>
+<h3><a href="#pos-evidence">Business-system architecture</a></h3>
+<p>Architecture design for a retail POS renewal, including data-integration redesign and test-automation agent design.</p>
+</div>
+</div>
+</section>
     <section id="experience">
-      <div class="sec-head"><span class="num">05.</span><h2>Experience</h2></div>
+      <div class="sec-head"><span class="num">02.</span><h2>Experience &amp; results</h2></div>
       <div class="honours-group">
         <div class="honours-label">Selected results</div>
         <ul class="facts">
-          <li>AI scheduler, Sony — 24-hour simulation cut from <b>20+ minutes</b> to <b>under 5</b>; constraint core from <b>~2 hours</b> to <b>3.7 seconds</b> (Rust)</li>
-          <li>Lithography standalone programme — operating efficiency <b>×3</b>, delivered without delay (sub-leader, up to 30 people)</li>
-          <li>Joint task force with a global semiconductor maker — lead time <b>−25%</b>, daily output <b>+61%</b></li>
+          <li>Sony AI scheduler (2025–2026; five-person team, technical lead) — 24-hour simulation cut from <b>20+ minutes</b> to <b>under 5</b>; constraint core from <b>~2 hours</b> to <b>3.7 seconds</b> (Rust)</li>
+          <li>Lithography standalone programme (2021–2025; sub-leader, up to 30 people) — team result: operating efficiency <b>×3</b>, delivered without delay</li>
+          <li>Joint task force with a global semiconductor maker (2023) — bridge engineering and technical interpreting; the work contributed to lead time <b>−25%</b> and daily output <b>+61%</b></li>
         </ul>
       </div>
       <div class="xp" id="baycurrent">
         <div class="when">Jul 2026 – Present</div>
         <h3>BayCurrent Consulting — Senior Consultant</h3>
         <ul class="facts">
-          <li>Completed an SAP S/4HANA catch-up on joining, earning five SAP certifications (production planning, procurement, sales, ABAP development, and Activate project management) in about two months.</li>
-          <li>Designed, built, and rolled out a generative-AI study-support tool to the ERP group (several dozen members), used by group members preparing for their certifications.</li>
-          <li>Designed and built an AI design-review agent for large-scale business systems — every citation in its reports is machine-checked against the source text. It passed acceptance testing (205 automated tests), entered internal trial in November 2026, and was formally handed over to the client-side AI review platform in December 2026 (only the need/no-need judgement is embedded in the internal tooling; the Skill runs independently, and rule maintenance stays with my team).</li>
-          <li>Since December 2026, leads the design and implementation of an automatic development agent that investigates, fixes, tests, and reviews issues, with human approval as the final step; proposed to the client side and well received, including potential application to feature-improvement development on the current system.</li>
-          <li>Chairs an internal Sub-WG studying the functional boundary and data-synchronisation model between SAP PP and APS/MES.</li>
-          <li>Since October 2026, leads the overall architecture design of a retail POS system renewal — including a redesign of its data integration and the design of a test-automation AI agent. The system is built in C# around finite-state-machine design (C# / Python).</li>
-        </ul>
+<li id="ai-agent-evidence" class="anchor-target">Designed and built an AI review Skill for large-scale business-system design reviews. Citations in its reports are machine-checked against the source text. It passed acceptance testing with 205 automated tests, entered internal trial in November 2026, and was formally handed over to the client-side AI review platform in December 2026.</li>
+<li>Since December 2026, responsible for the design and implementation of an automatic development agent that investigates, fixes, tests, and reviews issues, with human approval as the final step. It has been reported to the client side, including potential application to feature-improvement development on the current system.</li>
+<li>Chairs an internal Sub-WG studying the functional boundary and data-synchronisation model between SAP PP and APS/MES.</li>
+<li id="pos-evidence" class="anchor-target">Since October 2026, responsible for architecture design in a retail POS system renewal, including data-integration redesign and the design of a test-automation AI agent. The system is built in C# around finite-state-machine design.</li>
+<li>Earned five SAP certifications in about two months after joining. Built a generative-AI study-support tool and made it available to the ERP group for certification preparation.</li>
+</ul>
       </div>
-      <div class="xp">
+      <div class="xp" id="sony-experience">
         <div class="when">Apr 2025 – Jun 2026</div>
         <h3>Sony Semiconductor Manufacturing — Optimal Production Systems Development Dept.</h3>
         <p>Technical lead of a five-person team.</p>
@@ -123,14 +61,15 @@ import photos from '../data/photos.json';
           <li>Cut the computation time for a 24-hour schedule simulation from over 20 minutes to under 5 minutes.</li>
           <li>Rebuilt the constraint-checking core logic in Rust (PyO3), cutting heavy computation from about 2 hours to 3.7 seconds.</li>
           <li>Led the requirements, architecture, and infrastructure design of a next-generation AI production scheduler using deep reinforcement learning (GRPO), modelling 32 manufacturing constraints and aggregating their input data from 99 files and 6 database tables.</li>
-          <li>Built and deployed a real-time manufacturing-data visualisation system (Gantt charts, WIP heat maps, flow forecasting, bottleneck identification), now used in department operations.</li>
+          <li>Built and deployed a real-time manufacturing-data visualisation system for department operations (Gantt charts, WIP heat maps, flow forecasting, bottleneck identification).</li>
+ <li>Built Schedule_Viewer, a Django + Rust platform for visualising, analysing, and constraint-checking AI scheduler output.</li>
         </ul>
       </div>
       <div class="xp">
         <div class="when">Apr 2019 – Mar 2025</div>
         <h3>Sony Semiconductor Manufacturing — MES Systems Development Dept.</h3>
         <ul class="facts">
-          <li><strong>LITHO standalone project (Dec 2021 – Mar 2025):</strong> sub-leader of a team of up to 30. Led the MES overhaul for lithography equipment standalone operation and renewed its automation control, tripling lithography operating efficiency; the project completed without delay.</li>
+          <li><strong>LITHO standalone project (Dec 2021 – Mar 2025):</strong> sub-leader of a team of up to 30. Responsible for the MES overhaul for lithography equipment standalone operation and renewal of its automation control; the project tripled lithography operating efficiency and completed without delay.</li>
           <li><strong>Joint task force with a global semiconductor manufacturer (Jul – Oct 2023, spot support thereafter):</strong> bridge engineering and Japanese–Chinese technical interpreting across MES, dispatch, scheduling, AMHS, and ECS systems; the work contributed to a 25% reduction in product lead time and a 61% increase in daily output.</li>
           <li><strong>Advanced control functions (2019 – 2021):</strong> extended virtual-metrology control functions across production lines, reducing measurement-equipment load and lead time.</li>
           <li>During the COVID period, led a team of up to 20 to build and run a remote development environment for around 1,000 people, keeping the fab running without stoppage.</li>
@@ -148,19 +87,32 @@ import photos from '../data/photos.json';
       </div>
       <div class="honours-group">
         <div class="honours-label">Certifications</div>
-        <ul class="facts">
-          <li><strong>SAP (2026):</strong> C_TS422 (Production Planning and Manufacturing), C_TS452 (Sourcing and Procurement), C_TS462 (Sales), C_ABAPD (Back-End Developer – ABAP Cloud), C_ACT (Project Manager – SAP Activate)</li>
-          <li><strong>Microsoft (2026):</strong> AZ-900 (Azure Fundamentals), AI-901 (Azure AI Fundamentals), DP-900 (Azure Data Fundamentals), GH-300 (GitHub Copilot)</li>
-          <li><strong>AWS:</strong> Certified AI Practitioner (AIF-C01) (2026)</li>
-          <li><strong>Google Cloud:</strong> Certified – Generative AI Leader (2025)</li>
-          <li><strong>Generative AI Passport</strong> （生成AIパスポート） (2026)</li>
-          <li><strong>Fundamental Information Technology Engineer Examination</strong> （基本情報技術者） (2024)</li>
-          <li><strong>Production Management Specialist, Grade 2</strong> — Operations and Planning (2025)</li>
-        </ul>
+<table class="cert-table">
+<tr><th>Area</th><th>Certification</th><th>Year</th></tr>
+<tr><td class="cert-area" rowspan="5">SAP</td><td>C_TS422 — Production Planning and Manufacturing</td><td>2026</td></tr>
+<tr><td>C_TS452 — Sourcing and Procurement</td><td>2026</td></tr>
+<tr><td>C_TS462 — Sales</td><td>2026</td></tr>
+<tr><td>C_ABAPD — Back-End Developer, ABAP Cloud</td><td>2026</td></tr>
+<tr><td>C_ACT — Project Manager, SAP Activate</td><td>2026</td></tr>
+<tr><td class="cert-area" rowspan="4">Microsoft</td><td>AZ-900 — Azure Fundamentals</td><td>2026</td></tr>
+<tr><td>AI-901 — Azure AI Fundamentals</td><td>2026</td></tr>
+<tr><td>DP-900 — Azure Data Fundamentals</td><td>2026</td></tr>
+<tr><td>GH-300 — GitHub Copilot</td><td>2026</td></tr>
+<tr><td class="cert-area">Cloud / AI</td><td>AWS Certified AI Practitioner (AIF-C01); Google Cloud Generative AI Leader</td><td>2026 / 2025</td></tr>
+<tr><td class="cert-area">AI</td><td>Generative AI Passport （生成AIパスポート）</td><td>2026</td></tr>
+<tr><td class="cert-area">IT</td><td>Fundamental Information Technology Engineer Examination （基本情報技術者）</td><td>2024</td></tr>
+<tr><td class="cert-area" rowspan="2">Production</td><td>Production Management Specialist, Grade 2 — Operations</td><td>2025</td></tr>
+<tr><td>Production Management Specialist, Grade 2 — Planning</td><td>2025</td></tr>
+</table>
       </div>
       <div class="honours-group">
         <div class="honours-label">Skills</div>
-        <p style="font-size:15px">Python · Rust · Java · C# · SQL · Deep reinforcement learning (GRPO) · LLM &amp; AI-agent design · Semiconductor manufacturing domain (MES / dispatch / AMHS / ECS) · Django · Docker</p>
+        <dl class="skills-grid">
+<dt>Manufacturing</dt><dd>MES, dispatch, AMHS, ECS, production scheduling</dd>
+<dt>Languages</dt><dd>Python, Rust, Java, C#, SQL</dd>
+<dt>AI</dt><dd>Deep reinforcement learning (GRPO), LLM and AI-agent design and verification</dd>
+<dt>Tools</dt><dd>Django, Docker</dd>
+</dl>
       </div>
       <div class="honours-group">
         <div class="honours-label">Education</div>
@@ -171,19 +123,76 @@ import photos from '../data/photos.json';
       </div>
       <div class="honours-group">
         <div class="honours-label">Languages</div>
-        <p style="font-size:15px">Chinese (native) · Japanese (JLPT N1) · English (TOEIC 725)</p>
+        <p style="font-size:15px">Chinese (native) · Japanese (JLPT N1)</p>
       </div>
     </section>
-
+    <section id="personal-projects">
+      <div class="sec-head"><span class="num">03.</span><h2>Personal projects</h2></div>
+ <h3>ResiliMES-AI</h3>
+ <p class="project-status">Personal research · Open Agent Hackathon 2026 entry · Still iterated in December 2026 · Not a commercial product</p>
+      <p class="lede">Right-click a bar — or an idle gap — on a fab Gantt chart and ask “why?”.</p>
+      <p>The measured scenario spans <strong>2,113 lots and 264 Q-time constraints</strong>. Some idle gaps protect a downstream Q-time window, but the chart alone does not say which. ResiliMES-AI records the reasons behind scheduling decisions and answers on the chart itself: a rule kernel makes the scheduling decisions, the AI drafts explanations, and code checks the numbers in those explanations against the decision record.</p>
+ <p>The results below come from the project’s measured scenarios, not from production operation.</p>
+      <figure class="flagship-card">
+        <div class="shot">
+          <div class="step">1 — Right-click a bar or gap</div>
+          <img src={photos["gantt-menu"]} alt="ResiliMES-AI Gantt chart with right-click investigation menu">
+          <figcaption>Right-click works on the time axis too.</figcaption>
+        </div>
+        <div class="shot">
+          <div class="step">2 — The explanation panel, checked against the decision record</div>
+          <img src={photos["gantt-panel"]} alt="ResiliMES-AI investigation panel with the fact-checked explanation">
+          <figcaption>The answer comes from the scheduler's own decision record — the AI only drafts the wording.</figcaption>
+        </div>
+        <table>
+          <tr><th>Test</th><th>Measured result</th></tr>
+          <tr><td>Fill the gaps</td><td>Filling all 6,864 deliberate idle gaps in a 48 h run raises avoidable Q-time violations from <b>23 → 42</b>. The gaps are decisions, not waste.</td></tr>
+          <tr><td>Shift-note extraction</td><td>AI-extracted shift notes cut avoidable Q-time violations <b>17 → 14</b> — matching the gold-standard events, with <b>0 new violations</b>.</td></tr>
+          <tr><td>Remove the AI</td><td>Removing Nemotron leaves the schedule <b>unchanged</b>: 0 AI calls in the default run. The AI never writes the schedule.</td></tr>
+          <tr><td>AI duty officer</td><td>In the measured trigger scenario, the AI escalation path fired <b>0 times</b>.</td></tr>
+          <tr><td>Explainer accuracy</td><td>Right-click explainer — named the cause in <b>11 of 12</b> cases; only <b>1 of 12</b> suggested levers survived re-simulation.</td></tr>
+        </table>
+        <div class="links-row">
+          <a href="https://github.com/Toygaolingxiao/ResiliMES-AI">GitHub repository ↗</a>
+        </div>
+      </figure>
+    </section>
+    <section id="works">
+      <div class="sec-head"><span class="num">04.</span><h2>Works</h2></div>
+      <div class="work">
+        <h3><a href="https://komesomme.jp">KomeSomme | 侍米師</a> <span class="tag">Live</span></h3>
+        <p>An atlas of <strong>108 Japanese rice brands</strong> by flavour, with a variety library, flavour map, and purchase links. Personally operated and still updated in December 2026.</p>
+      </div>
+      <div class="work">
+        <h3><a href="https://if-that-year.pages.dev/">If That Year （如果那年）</a> <span class="tag">Live</span></h3>
+        <p>A browser life-simulation game about the road not taken — live one life, then see the parallel life that might have been. Live and actively iterated in December 2026.</p>
+      </div>
+      <div class="work">
+        <h3>pmo-kit <span class="tag grey">Public</span></h3>
+        <p>A local-first PMO workbench: one human-readable <i>project-plan.json</i> drives WBS, progress, RAID, and issues — and renders HTML, CSV, Mermaid Gantt charts, and weekly status drafts.</p>
+      </div>
+    </section>
+    <section id="writing">
+      <div class="sec-head"><span class="num">05.</span><h2>Writing</h2></div>
+      <p style="font-size:15px">Essays in Japanese on note, as <b>高江 Takae</b> — production planning, AI agents, and verification.</p>
+      <ul class="facts">
+        <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a> — one diagram for the SAP PP / APS / MES boundary; launch essay of the 『生産計画』 magazine (Nov 2026)</li>
+        <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a> — the AI review Skill, part 2: the real work starts after acceptance (Nov 2026)</li>
+        <li><a href="https://note.com/toy_takae/n/n9e75e7a514fd">「いい感じにレビューして」で、AIレビューは動かない</a> — designing an AI design-review Skill (Nov 2026)</li>
+        <li><a href="https://note.com/toy_takae/n/na77cb6790c83">AI4体と人間1人で円卓を開いたら、「全会一致」にはならなかった</a> — four AIs and one human at a roundtable (Nov 2026)</li>
+        <li><a href="https://note.com/toy_takae/n/nfd49663b501a">製造業のAIエージェントに必要なのは、賢さより「止まれること」だ</a> — a manufacturing AI agent needs to be able to stop (Nov 2026)</li>
+      </ul>
+    </section>
     <section id="photography">
       <div class="sec-head"><span class="num">06.</span><h2>Photography</h2></div>
+ <p>Off the fab floor, I photograph landscapes — a sideline. Nagasaki, where I lived for years, remains a central subject, alongside Tokyo, Kumamoto, and elsewhere in Kyushu.</p>
       <figure class="photo-main"><img src={photos["tram-signature"]} alt="Nagasaki tram in snow — photograph by Lingxiao Gao (Takae_lx)"><figcaption>Nagasaki, in winter · Runner-up Grand Prize, Nagasaki 'Omotenashi' Photo Contest. © Lingxiao Gao (Takae_lx)</figcaption></figure>
       <div class="photo-grid">
+        <figure class="photo-item"><img src={photos["tokyo-station-mirror"]} alt="City Mirror — Tokyo Station"><figcaption>City Mirror — Tokyo Station</figcaption></figure>
+        <figure class="photo-item"><img src={photos["nabegataki-falls"]} alt="Nabegataki Falls — Kumamoto"><figcaption>Nabegataki Falls — Kumamoto</figcaption></figure>
         <figure class="photo-item"><img src={photos["crescent-lighthouse"]} alt="Crescent Moon Lighthouse — Nagasaki"><figcaption>Crescent Moon Lighthouse — Nagasaki</figcaption></figure>
         <figure class="photo-item"><img src={photos["lantern-festival"]} alt="Lantern Festival — Nagasaki"><figcaption>Lantern Festival — Nagasaki</figcaption></figure>
-        <figure class="photo-item"><img src={photos["sakura-dream"]} alt="Sakura Dream — Nishiyama Dam Park, Nagasaki"><figcaption>Sakura Dream — Nishiyama Dam Park, Nagasaki</figcaption></figure>
-        <figure class="photo-item"><img src={photos["nagasaki-night-ferry"]} alt="Fireworks over the Port — Nagasaki"><figcaption>Fireworks over the Port — Nagasaki</figcaption></figure>
-        <figure class="photo-item"><img src={photos["strawberry-moon-lighthouse"]} alt="Strawberry Moon &amp; Lighthouse — Nagasaki"><figcaption>Strawberry Moon &amp; Lighthouse — Nagasaki</figcaption></figure>
+        <figure class="photo-item"><img src={photos["tokyo-skytree-dusk"]} alt="Tokyo at dusk"><figcaption>Tokyo at dusk</figcaption></figure>
         <figure class="photo-item"><img src={photos["meganebashi-hydrangea"]} alt="Hydrangeas at Meganebashi — Nagasaki"><figcaption>Hydrangeas at Meganebashi — Nagasaki</figcaption></figure>
       </div>
       <div class="photo-honours">
@@ -192,20 +201,22 @@ import photos from '../data/photos.json';
           <p class="photo-awards">Sony αcafe Special Contest — Silver, Vehicles category (2026) · Tokyo Camera Club "100 Views of Japan" — Nagasaki selection, 2021–2023 (three consecutive years) · TAMRON "My Tamron Lens" Photo Contest — Bronze (2023) · Kyūkamura "Anata no Tabi" Photo Contest — Tokusen / Nihon Shokken Award (2022) · NEXCO West Japan Photo Contest — Best Block Award (2023 &amp; 2026) · Sony Monthly Open Photo Contest — prize-winner in four rounds</p>
         </div>
         <div class="honours-group">
-          <div class="honours-label">Regional first prizes</div>
+          <div class="honours-label">Regional competitions</div>
           <p class="photo-awards">"Tram Town Nagasaki" Photo Contest — Grand Prize, "Into the Light" (2022) · Isahaya Tsutsuji Festival Photo Contest — Grand Prize (2022) · Isakan Photo Contest — Grand Prize, Kachōfūgetsu category, "Summer Colours" (2023) · Nagasaki "Omotenashi" Photo Contest — Runner-up Grand Prize (2022) · Nagasaki Night View Photo Contest — Judges' Special Award (2024)</p>
         </div>
       </div>
       <p class="photo-more">More on Instagram — <a href="https://www.instagram.com/takae_lx">@takae_lx</a></p>
     </section>
+ <section id="contact">
+<div class="sec-head"><span class="num">07.</span><h2>Contact</h2></div>
+<p>For professional enquiries, please use LinkedIn or GitHub.</p>
+<div class="contact-actions">
+<a class="cta" href="https://www.linkedin.com/in/lingxiao-gao-3b20263b5/">LinkedIn</a>
+<a class="cta" href="https://github.com/Toygaolingxiao">GitHub</a>
+</div>
+</section>
 
-    <section id="contact">
-      <div class="sec-head"><span class="num">07.</span><h2>Contact</h2></div>
-      <p>The fastest way to reach me is GitHub.</p>
-      <a class="cta" href="https://github.com/Toygaolingxiao">github.com/Toygaolingxiao</a>
-    </section>
-
-    <footer>© 2026 Lingxiao Gao</footer>
+    <footer>© 2026 Lingxiao Gao · Last updated December 2026</footer>
   </main>
 </div>
 </Base>

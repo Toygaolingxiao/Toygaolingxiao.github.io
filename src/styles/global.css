@@ -140,3 +140,20 @@ ul.facts b{color:var(--ink)}
 .domain h3 a:hover{color:var(--accent);text-decoration:none}
 .domain p{font-size:14px;margin:0;line-height:1.65}
 @media (max-width:860px){.domains{grid-template-columns:1fr}.domain + .domain{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+
+
+/* ---------- 2026-12 preview refinements ---------- */
+.identity-note{font-size:12.5px;color:var(--muted);margin-top:10px;max-width:340px}
+.social-text{font-size:13px;letter-spacing:.08em}
+.anchor-target{scroll-margin-top:40px}
+.project-status{font-size:13px;color:var(--accent);letter-spacing:.04em;margin:-6px 0 18px}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cert-table{max-width:640px;font-size:14px;margin:8px 0 18px}
+.cert-table th,.cert-table td{padding:8px 10px 8px 0}
+.cert-table td{color:var(--ink)}
+.cert-table td.cert-area{white-space:normal;color:var(--accent);font-weight:600;width:112px}
+.cert-table td:last-child{white-space:nowrap;color:var(--muted);width:64px}
+.skills-grid{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;max-width:640px;font-size:15px;margin:8px 0 18px}
+.skills-grid dt{color:var(--accent);font-weight:600}
+.skills-grid dd{color:var(--muted)}
+@media (max-width:640px){.skills-grid{grid-template-columns:1fr}.skills-grid dt{margin-top:6px}.cert-table td.cert-area{width:82px}}

@@ -3,114 +3,57 @@ import Base from '../../layouts/Base.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import photos from '../../data/photos.json';
 ---
-<Base lang="ja" title="高凌霄 — AI × スマート製造" description="ルールが決め、AIが説明する。半導体fabのスケジュールを「説明できる」ものにします。代表作 ResiliMES-AI。">
+<Base lang="ja" title="高凌霄 — AI × スマート製造" description="高凌霄 — 製造業の生産システム、AIエージェントの検証、業務システム方式設計。ルールが決め、AIが説明する。">
 <div class="layout">
   <Sidebar lang="ja" />
   <main>
-    <section id="about">
-      <div class="sec-head"><span class="num">01.</span><h2>自己紹介</h2></div>
-      <p class="lede">半導体製造の現場で使えるAIを作っています。</p>
-      <p>ソニーセミコンダクタマニュファクチャリングで <strong>7.25 年</strong>、fab 向けの製造実行システム（MES）と AI スケジューリングシステムの開発に携わり、生産技術部門 <strong>部門長賞【AI/DX賞】</strong>を受賞しました。現在は <strong>BayCurrent Consulting のシニアコンサルタント</strong>として、小売業向けPOSシステム刷新プロジェクトで、システム全体のアーキテクチャ設計を担っています。</p>
-      <p>私の基準は一つだけです。<strong>AI の居場所はデモではなく実測で決める。</strong>すべての AI コンポーネントをルールベースラインと同条件で測り、勝った場所にだけ置く。負けた結果も公開します。</p>
-      <p style="margin-top:26px">仕事の外では風景写真を撮っています。拠点は東京ですが、被写体の中心は長年暮らした長崎です。</p>
-      <div class="domains">
-        <div class="domain">
-          <div class="d-num">Domain 01</div>
-          <h3><a href="#flagship">製造業AI・生産計画</a></h3>
-          <p>半導体fabのMESとAIスケジューリングに7.25年。代表作ResiliMES-AIと、SAP PP×APS/MES Sub-WGの主宰。</p>
-        </div>
-        <div class="domain">
-          <div class="d-num">Domain 02</div>
-          <h3><a href="#baycurrent">AIエージェントの検証と運用</a></h3>
-          <p>AI Review Skillは顧客側基盤へ引き渡し済み。自動開発Agentの設計・実装も主導。</p>
-        </div>
-        <div class="domain">
-          <div class="d-num">Domain 03</div>
-          <h3><a href="#baycurrent">業務システム方式設計</a></h3>
-          <p>小売業向けPOS刷新のアーキテクチャ設計を主導。SAP認定資格5件、ERP領域のキャッチアップと学習支援ツール展開。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="flagship">
-      <div class="sec-head"><span class="num">02.</span><h2>代表作 — ResiliMES-AI</h2></div>
-      <p class="lede">fab のガントチャート上のバーや空き時間を右クリックして「なぜ？」と聞けるシステムです。</p>
-      <p>スケジュールは <strong>1,313 台の装置、2,113 ロット、264 件の Q-time 制約</strong>に及び、現場は「空いているように見える」時間を埋めてしまいがちです。しかしその空き時間は、下流の Q-time を守るための意図的な判断でした。ルールがすべての判断を行い理由を記録し、AI は説明だけを担当します。Open Agent Hackathon 2026、Track 02 出品作です。</p>
-      <figure class="flagship-card">
-        <div class="shot">
-          <div class="step">1 — バーや空き時間を右クリック</div>
-          <img src={photos["gantt-menu"]} alt="ResiliMES-AI ガントチャートの右クリック調査メニュー">
-          <figcaption>調査の入口：バー、空き時間、時間軸を右クリック。</figcaption>
-        </div>
-        <div class="shot">
-          <div class="step">2 — 説明パネル</div>
-          <img src={photos["gantt-panel"]} alt="ResiliMES-AI の調査パネル（事実確認済みの説明）">
-          <figcaption>回答はスケジューラ自身の判断記録から。AI が説明を書き、数字はすべてコードが照合します。</figcaption>
-        </div>
-      </figure>
-      <ul class="facts">
-        <li>意図的な空き時間 6,864 件をすべて埋めると、回避可能な Q-time 違反は <b>23 → 42</b> に増えます</li>
-        <li>シフトノートの AI 抽出で違反は <b>17 → 14</b> に（金標イベントと同点、新規違反 0）</li>
-        <li>AI（Nemotron）を外してもスケジュールは <b>不変</b>（通常実行では AI 呼び出し 0 回）</li>
-        <li>AI 当直の発動は工場出荷条件で <b>0 回</b>——異常はすべてルールが処理しました。</li>
-        <li>右クリック調査 — 12件中11件で原因を特定；提案レバーのうち再シミュレーションを通過したのは12件中1件</li>
-      </ul>
-      <div class="links-row">
-        <a href="https://github.com/Toygaolingxiao/ResiliMES-AI">GitHub リポジトリ ↗</a>
-      </div>
-    </section>
-
-    <section id="works">
-      <div class="sec-head"><span class="num">03.</span><h2>作品</h2></div>
-      <div class="work">
-        <h3><a href="https://komesomme.jp">KomeSomme｜侍米師</a> <span class="tag">公開中</span></h3>
-        <p>日本米の銘柄を味わいの地図から探すサイト。銘柄ライブラリと購入導線まで、一人で構築・運営しています。</p>
-      </div>
-      <div class="work">
-        <h3><a href="https://if-that-year.pages.dev/">如果那年（If That Year）</a> <span class="tag">公開中</span></h3>
-        <p>選ばなかった人生を「影」として見せる、ブラウザ人生シミュレーションゲーム。</p>
-      </div>
-      <div class="work">
-        <h3>Schedule_Viewer <span class="tag grey">v7.16.1 · ケーススタディ準備中</span></h3>
-        <p>AI スケジューラ出力の可視化・解析・制約検証プラットフォーム（Django + Rust）。ResiliMES-AI のガントの前身です。</p>
-      </div>
-    </section>
-
-    <section id="writing">
-      <div class="sec-head"><span class="num">04.</span><h2>執筆</h2></div>
-      <p style="font-size:15px">note にて「高江 Takae」名義で執筆。生産計画、AIエージェント、検証の実践メモです。</p>
-      <ul class="facts">
-        <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a>（2026年11月、マガジン『生産計画』創刊号）</li>
-        <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a>（2026年11月）</li>
-        <li><a href="https://note.com/toy_takae/n/n9e75e7a514fd">「いい感じにレビューして」で、AIレビューは動かない</a>（2026年11月）</li>
-        <li><a href="https://note.com/toy_takae/n/na77cb6790c83">AI4体と人間1人で円卓を開いたら、「全会一致」にはならなかった</a>（2026年11月）</li>
-        <li><a href="https://note.com/toy_takae/n/nfd49663b501a">製造業のAIエージェントに必要なのは、賢さより「止まれること」だ</a>（2026年11月）</li>
-      </ul>
-    </section>
-
+ <section id="about">
+<div class="sec-head"><span class="num">01.</span><h2>自己紹介</h2></div>
+<p class="lede">製造業の生産システムを、長く現場側で作ってきました。</p>
+<p>ソニーセミコンダクタマニュファクチャリングに <strong>7.25 年</strong>在籍し、MES の開発・運用（2019–2025）と AI スケジューリングシステムの開発（2025–2026）に携わりました。生産技術部門 <strong>部門長賞</strong>を受賞しています。現在は <strong>BayCurrent Consulting のシニアコンサルタント</strong>として、小売業向け POS システム刷新の方式設計を担当しています。</p>
+<p>2026 年にコンサルティングへ移ったのは、一つの製造現場の中だけでなく、生産計画、業務システム方式設計、AI エージェントの検証を横断して取り組むためです。</p>
+<p>POS 案件と並行して、業務システムの方式設計レビューを支援する AI Review Skill を設計・実装し、2026 年 12 月に顧客側の AI レビュー基盤へ引き渡しました。自動開発 Agent は現在、設計と実装を進めている段階です。</p>
+<p>AI をどこに置くかは、デモではなく実測で決めたいと考えています。ルールベースラインと同条件で測り、結果が伴わない場所では、AI に判断ではなく説明を担わせる——これが私の設計方針です。</p>
+<div class="domains">
+<div class="domain">
+<div class="d-num">Domain 01 · 職務経験</div>
+<h3><a href="#sony-experience">製造業の生産計画</a></h3>
+<p>Sony で MES（2019–2025）と AI スケジューリング（2025–2026）。社内 Sub-WG「SAP PP × APS/MES」主宰。個人研究として ResiliMES-AI。</p>
+</div>
+<div class="domain">
+<div class="d-num">Domain 02 · 交付済み＋進行中</div>
+<h3><a href="#ai-agent-evidence">AIエージェントの設計と検証</a></h3>
+<p>AI Review Skill は 2026 年 12 月に顧客側基盤へ引き渡し済み。自動開発 Agent は設計・実装中。</p>
+</div>
+<div class="domain">
+<div class="d-num">Domain 03 · 現在の職務</div>
+<h3><a href="#pos-evidence">業務システム方式設計</a></h3>
+<p>小売業向け POS 刷新の方式設計。データ連携方式の再構築とテスト自動化 AI エージェントの設計を担当。</p>
+</div>
+</div>
+</section>
     <section id="experience">
-      <div class="sec-head"><span class="num">05.</span><h2>経歴</h2></div>
+      <div class="sec-head"><span class="num">02.</span><h2>経歴・実績</h2></div>
       <div class="honours-group">
         <div class="honours-label">主な実績</div>
         <ul class="facts">
-          <li>AIスケジューラ（ソニー）— 24時間シミュレーションを<b>20分以上</b>から<b>5分以内</b>へ、制約判定コアを<b>約2時間</b>から<b>3.7秒</b>へ短縮（Rust）</li>
-          <li>LITHOスタンドアロン化 — 稼働効率<b>3倍</b>、無遅延で完遂（最大30名体制のサブリーダー）</li>
-          <li>グローバル半導体メーカーとの共同タスクフォース — リードタイム<b>−25%</b>、デイリー生産数<b>+61%</b></li>
+          <li>Sony AIスケジューラ（2025–2026、5名体制の技術リード）— 24時間シミュレーションを<b>20分以上</b>から<b>5分以内</b>へ、制約判定コアを<b>約2時間</b>から<b>3.7秒</b>へ短縮（Rust）</li>
+          <li>LITHOスタンドアロン化（2021–2025、最大30名体制のサブリーダー）— チーム成果として稼働効率<b>3倍</b>、無遅延で完遂</li>
+          <li>グローバル半導体メーカーとの共同タスクフォース（2023）— ブリッジエンジニアリングと技術通訳を担当し、リードタイム<b>−25%</b>、デイリー生産数<b>+61%</b>に貢献</li>
         </ul>
       </div>
       <div class="xp" id="baycurrent">
         <div class="when">2026年7月 – 現在</div>
         <h3>株式会社ベイカレント・コンサルティング — シニアコンサルタント</h3>
         <ul class="facts">
-          <li>入社後約2カ月でSAP認定資格5件（生産計画、購買、販売、ABAP開発、SAP Activateプロジェクトマネージャー）を取得。</li>
-          <li>生成AIを活用した学習支援ツールを設計・開発し、ERPグループ（数十名）へ展開。グループメンバーの資格取得準備に使われています。</li>
-          <li>大規模業務システムの方式設計レビューを支援するAI Review Skillを設計・実装。レポートの引用は原文と機械照合され、自動テスト205件・受入試験を経て2026年11月に社内試用を開始。社内AIツール基盤への統合方針が決定し、2026年12月に顧客側のAIレビュー基盤へ正式に引き渡し済み（要否判定のみ組込み、Skillは独立運用、ルール保守は自チーム）。</li>
-          <li>2026年12月より、Issueの調査・修正・テスト・レビューを自動化する「自動開発Agent」の設計・実装を主導（最終承認は人間が行う設計）。顧客側へ提案し、現行システムの機能改善開発への適用可能性も含めて好評を得た。</li>
-          <li>社内Sub-WG「SAP PP × APS/MESの機能境界とデータ同期モデル研究」を主宰。</li>
-          <li>2026年10月より、小売業向けPOSシステム刷新プロジェクトでシステム全体のアーキテクチャ設計を主導。データ連携方式の再構築とテスト自動化AIエージェントの設計を担当。対象システムはC#で開発され、有限状態機械（FSM）設計を核とします（C#／Python）。</li>
-        </ul>
+<li id="ai-agent-evidence" class="anchor-target">大規模業務システムの方式設計レビューを支援する AI Review Skill を設計・実装。レポートの引用は原文と機械照合され、自動テスト205件と受入試験を経て2026年11月に社内試用を開始し、2026年12月に顧客側のAIレビュー基盤へ正式に引き渡しました。</li>
+<li>2026年12月より、Issueの調査・修正・テスト・レビューを自動化する「自動開発Agent」の設計・実装を担当（最終承認は人間が行う設計）。顧客側へ報告し、現行システムの機能改善開発への適用可能性も含めて検討されています。</li>
+<li>社内Sub-WG「SAP PP × APS/MESの機能境界とデータ同期モデル研究」を主宰。</li>
+<li id="pos-evidence" class="anchor-target">2026年10月より、小売業向けPOSシステム刷新プロジェクトで方式設計を担当。データ連携方式の再構築とテスト自動化AIエージェントの設計を含みます。対象システムはC#で開発され、有限状態機械（FSM）設計を核とします。</li>
+<li>入社後約2カ月でSAP認定資格5件を取得。生成AIを活用した学習支援ツールを設計・開発し、ERPグループの資格取得準備用に展開しました。</li>
+</ul>
       </div>
-      <div class="xp">
+      <div class="xp" id="sony-experience">
         <div class="when">2025年4月 – 2026年6月</div>
         <h3>ソニーセミコンダクタマニュファクチャリング株式会社 — 最適生産システム開発課</h3>
         <p>5名体制の技術リード。</p>
@@ -119,13 +62,14 @@ import photos from '../../data/photos.json';
           <li>製造制約判定のコアロジックをRust（PyO3）で再構築し、重計算処理時間を従来の約2時間から3.7秒へ短縮。</li>
           <li>深層強化学習（GRPO）を用いた次世代AIスケジューラの要件定義・アーキテクチャ設計・データインフラ設計を主導。半導体製造における32項目の制約条件をモデル化し、入力データを99ファイル・6DBテーブルから集約。</li>
           <li>製造データのリアルタイム解析・可視化Webシステム（ガントチャート、WIPヒートマップ、流動予測、ボトルネック特定）を構築し、部署内へ展開。</li>
+ <li>AIスケジューラ出力の可視化・解析・制約検証を行う Schedule_Viewer（Django + Rust）を構築。</li>
         </ul>
       </div>
       <div class="xp">
         <div class="when">2019年4月 – 2025年3月</div>
         <h3>ソニーセミコンダクタマニュファクチャリング株式会社 — MESシステム開発課</h3>
         <ul class="facts">
-          <li><strong>LITHO工程スタンドアロン化プロジェクト（2021年12月 – 2025年3月）:</strong> 最大30名体制のサブリーダー。装置スタンドアロン化に伴うMES大規模改修と自動化制御の刷新を主導し、LITHO工程の稼働効率を3倍に向上。プロジェクトを無遅延で完遂。</li>
+          <li><strong>LITHO工程スタンドアロン化プロジェクト（2021年12月 – 2025年3月）:</strong> 最大30名体制のサブリーダー。装置スタンドアロン化に伴うMES大規模改修と自動化制御の刷新を担当。プロジェクトはLITHO工程の稼働効率を3倍に向上させ、無遅延で完遂しました。</li>
           <li><strong>グローバル大手半導体メーカーとの共同タスクフォース（2023年7月 – 10月、以降スポット対応）:</strong> MES／Dispatch／Schedule／AMHS／ECSの日中システムテクニカル通訳とブリッジエンジニアリングを主導。製品リードタイム25%短縮、デイリー生産数61%向上に貢献。</li>
           <li><strong>高度制御機能の開発（2019年 – 2021年）:</strong> バーチャル測定制御機能の改造・水平展開により、測定機負荷軽減とリードタイム短縮を達成。</li>
           <li>コロナ禍では最大20名のチームリーダーとして、1,000人規模のリモート開発環境を整備・管理し、工場の稼働を止めなかった。</li>
@@ -143,19 +87,32 @@ import photos from '../../data/photos.json';
       </div>
       <div class="honours-group">
         <div class="honours-label">資格</div>
-        <ul class="facts">
-          <li><strong>SAP（2026年）:</strong> C_TS422（生産計画・製造）、C_TS452（購買）、C_TS462（販売）、C_ABAPD（ABAP Cloud バックエンド開発）、C_ACT（SAP Activate プロジェクトマネージャー）</li>
-          <li><strong>Microsoft（2026年）:</strong> AZ-900、AI-901、DP-900、GH-300</li>
-          <li><strong>AWS:</strong> Certified AI Practitioner（AIF-C01）（2026年）</li>
-          <li><strong>Google Cloud:</strong> Certified – Generative AI Leader（2025年）</li>
-          <li><strong>生成AIパスポート</strong>（2026年）</li>
-          <li><strong>基本情報技術者</strong>（2024年）</li>
-          <li><strong>2級生産管理スペシャリスト</strong>（オペレーション／プランニング）（2025年）</li>
-        </ul>
+<table class="cert-table">
+<tr><th>分野</th><th>資格</th><th>取得年</th></tr>
+<tr><td class="cert-area" rowspan="5">SAP</td><td>C_TS422 — 生産計画・製造</td><td>2026</td></tr>
+<tr><td>C_TS452 — 購買</td><td>2026</td></tr>
+<tr><td>C_TS462 — 販売</td><td>2026</td></tr>
+<tr><td>C_ABAPD — ABAP Cloud バックエンド開発</td><td>2026</td></tr>
+<tr><td>C_ACT — SAP Activate プロジェクトマネージャー</td><td>2026</td></tr>
+<tr><td class="cert-area" rowspan="4">Microsoft</td><td>AZ-900 — Azure Fundamentals</td><td>2026</td></tr>
+<tr><td>AI-901 — Azure AI Fundamentals</td><td>2026</td></tr>
+<tr><td>DP-900 — Azure Data Fundamentals</td><td>2026</td></tr>
+<tr><td>GH-300 — GitHub Copilot</td><td>2026</td></tr>
+<tr><td class="cert-area">Cloud / AI</td><td>AWS Certified AI Practitioner（AIF-C01）；Google Cloud Generative AI Leader</td><td>2026 / 2025</td></tr>
+<tr><td class="cert-area">AI</td><td>生成AIパスポート</td><td>2026</td></tr>
+<tr><td class="cert-area">IT</td><td>基本情報技術者</td><td>2024</td></tr>
+<tr><td class="cert-area" rowspan="2">生産管理</td><td>2級生産管理オペレーションスペシャリスト</td><td>2025</td></tr>
+<tr><td>2級生産管理プランニングスペシャリスト</td><td>2025</td></tr>
+</table>
       </div>
       <div class="honours-group">
         <div class="honours-label">スキル</div>
-        <p style="font-size:15px">Python · Rust · Java · C# · SQL · 深層強化学習（GRPO）· LLM・AIエージェント設計 · 半導体製造ドメイン（MES／ディスパッチ／AMHS／ECS）· Django · Docker</p>
+        <dl class="skills-grid">
+<dt>製造システム</dt><dd>MES、ディスパッチ、AMHS、ECS、生産スケジューリング</dd>
+<dt>言語</dt><dd>Python、Rust、Java、C#、SQL</dd>
+<dt>AI</dt><dd>深層強化学習（GRPO）、LLM・AIエージェントの設計と検証</dd>
+<dt>ツール</dt><dd>Django、Docker</dd>
+</dl>
       </div>
       <div class="honours-group">
         <div class="honours-label">学歴</div>
@@ -166,19 +123,75 @@ import photos from '../../data/photos.json';
       </div>
       <div class="honours-group">
         <div class="honours-label">語学</div>
-        <p style="font-size:15px">中国語（母国語）· 日本語（JLPT N1）· 英語（TOEIC 725点）</p>
+        <p style="font-size:15px">中国語（母国語）· 日本語（JLPT N1）</p>
       </div>
     </section>
-
+    <section id="personal-projects">
+      <div class="sec-head"><span class="num">03.</span><h2>個人プロジェクト</h2></div>
+ <h3>ResiliMES-AI</h3>
+ <p class="project-status">個人研究 · Open Agent Hackathon 2026 出品作 · 2026年12月も継続開発中 · 非商用</p>
+      <p class="lede">fab のガントチャート上のバーや空き時間を右クリックして「なぜ？」と聞けるシステムです。</p>
+      <p>実測シナリオは <strong>2,113 ロット、264 件の Q-time 制約</strong>に及びます。空き時間の中には、下流の Q-time を守るための意図的な判断も含まれます。スケジューリングの判断はルールが行い理由を記録し、AI は説明文を作成します。説明内の数字は判断記録とコードで照合します。</p>
+ <p>以下の結果は本プロジェクトの実測シナリオによるもので、生産環境での運用結果ではありません。</p>
+      <figure class="flagship-card">
+        <div class="shot">
+          <div class="step">1 — バーや空き時間を右クリック</div>
+          <img src={photos["gantt-menu"]} alt="ResiliMES-AI ガントチャートの右クリック調査メニュー">
+          <figcaption>調査の入口：バー、空き時間、時間軸を右クリック。</figcaption>
+        </div>
+        <div class="shot">
+          <div class="step">2 — 説明パネル</div>
+          <img src={photos["gantt-panel"]} alt="ResiliMES-AI の調査パネル（事実確認済みの説明）">
+          <figcaption>回答はスケジューラ自身の判断記録から。AI が説明を書き、数字は判断記録とコードで照合します。</figcaption>
+        </div>
+      </figure>
+      <ul class="facts">
+        <li>意図的な空き時間 6,864 件をすべて埋めると、回避可能な Q-time 違反は <b>23 → 42</b> に増えます</li>
+        <li>シフトノートの AI 抽出で違反は <b>17 → 14</b> に（金標イベントと同点、新規違反 0）</li>
+        <li>AI（Nemotron）を外してもスケジュールは <b>不変</b>（通常実行では AI 呼び出し 0 回）</li>
+        <li>実測したトリガーシナリオでは、AI 当直の発動は <b>0 回</b>でした。</li>
+        <li>右クリック調査 — 12件中11件で原因を特定；提案レバーのうち再シミュレーションを通過したのは12件中1件</li>
+      </ul>
+      <div class="links-row">
+        <a href="https://github.com/Toygaolingxiao/ResiliMES-AI">GitHub リポジトリ ↗</a>
+      </div>
+    </section>
+    <section id="works">
+      <div class="sec-head"><span class="num">04.</span><h2>作品</h2></div>
+      <div class="work">
+        <h3><a href="https://komesomme.jp">KomeSomme｜侍米師</a> <span class="tag">公開中</span></h3>
+        <p>日本米 <strong>108 銘柄</strong>を味わいの地図から探すサイト。銘柄ライブラリと購入導線まで、個人で運営し、2026年12月も更新しています。</p>
+      </div>
+      <div class="work">
+        <h3><a href="https://if-that-year.pages.dev/">如果那年（If That Year）</a> <span class="tag">公開中</span></h3>
+        <p>選ばなかった人生を「影」として見せる、ブラウザ人生シミュレーションゲーム。公開中で、2026年12月も継続開発しています。</p>
+      </div>
+ <div class="work">
+<h3>pmo-kit <span class="tag grey">公開</span></h3>
+<p>ローカルファーストの PMO ワークベンチ。人間が読める <i>project-plan.json</i> 一つで WBS、進捗、RAID、課題を管理し、HTML、CSV、Mermaid ガントチャート、週次ステータス原稿を生成します。</p>
+</div>
+    </section>
+    <section id="writing">
+      <div class="sec-head"><span class="num">05.</span><h2>執筆</h2></div>
+      <p style="font-size:15px">note にて「高江 Takae」名義で執筆。生産計画、AIエージェント、検証をテーマにしています。</p>
+      <ul class="facts">
+        <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a>（2026年11月、マガジン『生産計画』創刊号）</li>
+        <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a>（2026年11月）</li>
+        <li><a href="https://note.com/toy_takae/n/n9e75e7a514fd">「いい感じにレビューして」で、AIレビューは動かない</a>（2026年11月）</li>
+        <li><a href="https://note.com/toy_takae/n/na77cb6790c83">AI4体と人間1人で円卓を開いたら、「全会一致」にはならなかった</a>（2026年11月）</li>
+        <li><a href="https://note.com/toy_takae/n/nfd49663b501a">製造業のAIエージェントに必要なのは、賢さより「止まれること」だ</a>（2026年11月）</li>
+      </ul>
+    </section>
     <section id="photography">
       <div class="sec-head"><span class="num">06.</span><h2>写真</h2></div>
+ <p>仕事の外では風景写真を撮っています。拠点は東京。長年暮らした長崎を中心に、東京や熊本など各地で撮っています。</p>
       <figure class="photo-main"><img src={photos["tram-signature"]} alt="雪の長崎を走る路面電車 — 高凌霄（Takae_lx）撮影"><figcaption>雪の長崎 ・ 長崎『おもてなし』フォトコンテスト 準グランプリ。© 高凌霄（Takae_lx）</figcaption></figure>
       <div class="photo-grid">
+        <figure class="photo-item"><img src={photos["tokyo-station-mirror"]} alt="都市の清鏡 — 東京駅"><figcaption>都市の清鏡 — 東京駅</figcaption></figure>
+        <figure class="photo-item"><img src={photos["nabegataki-falls"]} alt="鍋ヶ滝 — 熊本"><figcaption>鍋ヶ滝 — 熊本</figcaption></figure>
         <figure class="photo-item"><img src={photos["crescent-lighthouse"]} alt="新月灯台 — 長崎"><figcaption>新月灯台 — 長崎</figcaption></figure>
         <figure class="photo-item"><img src={photos["lantern-festival"]} alt="ランタンフェスティバル — 長崎"><figcaption>ランタンフェスティバル — 長崎</figcaption></figure>
-        <figure class="photo-item"><img src={photos["sakura-dream"]} alt="桜の夢 — 西山ダム下流公園"><figcaption>桜の夢 — 西山ダム下流公園</figcaption></figure>
-        <figure class="photo-item"><img src={photos["nagasaki-night-ferry"]} alt="長崎港の花火"><figcaption>長崎港の花火</figcaption></figure>
-        <figure class="photo-item"><img src={photos["strawberry-moon-lighthouse"]} alt="ストロベリームーンと灯台 — 長崎"><figcaption>ストロベリームーンと灯台 — 長崎</figcaption></figure>
+        <figure class="photo-item"><img src={photos["tokyo-skytree-dusk"]} alt="東京夕景"><figcaption>東京夕景</figcaption></figure>
         <figure class="photo-item"><img src={photos["meganebashi-hydrangea"]} alt="眼鏡橋と紫陽花 — 長崎"><figcaption>眼鏡橋と紫陽花 — 長崎</figcaption></figure>
       </div>
       <div class="photo-honours">
@@ -187,20 +200,22 @@ import photos from '../../data/photos.json';
           <p class="photo-awards">ソニー αcafe スペシャルコンテスト 銀賞（乗り物部門、2026） · 東京カメラ部「日本写真100景」長崎県選出（2021–2023、3年連続） · タムロン「マイタムロンレンズフォトコンテスト」銅賞（2023） · 休暇村「あなたの旅フォトコンテスト」特選・日本食研賞（2022） · NEXCO西日本フォトコンテスト ベストブロック賞（2023・2026） · ソニー月例オープンフォトコンテスト 入賞（4期）</p>
         </div>
         <div class="honours-group">
-          <div class="honours-label">地域コンテスト最高賞</div>
+          <div class="honours-label">地域コンテスト</div>
           <p class="photo-awards">「電車のまちNAGASAKIフォトコンテスト」最優秀賞『光の中に』（2022） · 諫早つつじ祭りフォトコンテスト 最優秀賞（2022） · いさかんフォトコンテスト 花鳥風月部門グランプリ『夏の色』（2023） · 長崎「おもてなし」フォトコンテスト 準グランプリ（2022） · 長崎夜景フォトコンテスト 審査員特別賞（2024）</p>
         </div>
       </div>
       <p class="photo-more">Instagram — <a href="https://www.instagram.com/takae_lx">@takae_lx</a></p>
     </section>
+ <section id="contact">
+<div class="sec-head"><span class="num">07.</span><h2>連絡先</h2></div>
+<p>仕事の連絡は LinkedIn または GitHub からお願いします。</p>
+<div class="contact-actions">
+<a class="cta" href="https://www.linkedin.com/in/lingxiao-gao-3b20263b5/">LinkedIn</a>
+<a class="cta" href="https://github.com/Toygaolingxiao">GitHub</a>
+</div>
+</section>
 
-    <section id="contact">
-      <div class="sec-head"><span class="num">07.</span><h2>連絡先</h2></div>
-      <p>連絡は GitHub が最速です。</p>
-      <a class="cta" href="https://github.com/Toygaolingxiao">github.com/Toygaolingxiao</a>
-    </section>
-
-    <footer>© 2026 高凌霄</footer>
+    <footer>© 2026 高凌霄 · 最終更新：2026年12月</footer>
   </main>
 </div>
 </Base>
