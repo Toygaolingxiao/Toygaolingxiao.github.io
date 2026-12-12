@@ -11,7 +11,7 @@ import photos from '../data/photos.json';
 <div class="sec-head"><span class="num">01.</span><h2>About</h2></div>
 <p class="lede">I have spent most of my career building production systems on the manufacturing side.</p>
 <p>At <strong>Sony Semiconductor Manufacturing</strong> for <strong>7.25 years</strong>, I worked on MES development and operations (2019–2025) and then on an AI scheduling system (2025–2026); the work received a <strong>Department Manager Award (AI/DX)</strong>. I am now a <strong>Senior Consultant at BayCurrent Consulting</strong>, working on the architecture design of a retail POS system renewal.</p>
-<p>In 2026, I moved into consulting to work across production planning, business-system architecture, and AI-agent verification, rather than within a single manufacturing site.</p>
+<p>In 2026, I moved into consulting to broaden my perspective beyond a single company — to learn how other industries build systems and how consulting delivery works. It was not a move driven by dissatisfaction with Sony.</p>
 <p>Alongside the POS work, I designed and built an AI review Skill for business-system design reviews and handed it over to the client-side AI review platform in December 2026. An automatic development agent is currently in design and implementation.</p>
 <p>Where AI belongs in a system should be decided by measurement, not by demo. Benchmark it against a rule-based baseline on the same data; where it does not hold up, let it explain rather than decide. That is the principle I design by.</p>
 <div class="domains">
@@ -40,6 +40,7 @@ import photos from '../data/photos.json';
           <li>Sony AI scheduler (2025–2026; five-person team, technical lead) — 24-hour simulation cut from <b>20+ minutes</b> to <b>under 5</b>; constraint core from <b>~2 hours</b> to <b>3.7 seconds</b> (Rust)</li>
           <li>Lithography standalone programme (2021–2025; sub-leader, up to 30 people) — team result: operating efficiency <b>×3</b>, delivered without delay</li>
           <li>Joint task force with a global semiconductor maker (2023) — bridge engineering and technical interpreting; the work contributed to lead time <b>−25%</b> and daily output <b>+61%</b></li>
+          <li>BayCurrent AI review Skill (2026) — citations machine-checked against source text, <b>205 automated tests</b>, formally handed over to the client-side AI review platform in December 2026</li>
         </ul>
       </div>
       <div class="xp" id="baycurrent">
@@ -62,7 +63,7 @@ import photos from '../data/photos.json';
           <li>Rebuilt the constraint-checking core logic in Rust (PyO3), cutting heavy computation from about 2 hours to 3.7 seconds.</li>
           <li>Led the requirements, architecture, and infrastructure design of a next-generation AI production scheduler using deep reinforcement learning (GRPO), modelling 32 manufacturing constraints and aggregating their input data from 99 files and 6 database tables.</li>
           <li>Built and deployed a real-time manufacturing-data visualisation system for department operations (Gantt charts, WIP heat maps, flow forecasting, bottleneck identification).</li>
- <li>Built Schedule_Viewer, a Django + Rust platform for visualising, analysing, and constraint-checking AI scheduler output.</li>
+ <li>Built Schedule_Viewer, a Django + Rust platform used in department operations to visualise and analyse AI scheduler output — Gantt charts, WIP heat maps, flow forecasting, bottleneck identification — and to check it against manufacturing constraints.</li>
         </ul>
       </div>
       <div class="xp">
@@ -89,11 +90,11 @@ import photos from '../data/photos.json';
         <div class="honours-label">Certifications</div>
 <table class="cert-table">
 <tr><th>Area</th><th>Certification</th><th>Year</th></tr>
-<tr><td class="cert-area" rowspan="5">SAP</td><td>C_TS422 — Production Planning and Manufacturing</td><td>2026</td></tr>
+<tr class="cert-key"><td class="cert-area" rowspan="5">SAP</td><td>C_TS422 — Production Planning and Manufacturing</td><td>2026</td></tr>
 <tr><td>C_TS452 — Sourcing and Procurement</td><td>2026</td></tr>
 <tr><td>C_TS462 — Sales</td><td>2026</td></tr>
 <tr><td>C_ABAPD — Back-End Developer, ABAP Cloud</td><td>2026</td></tr>
-<tr><td>C_ACT — Project Manager, SAP Activate</td><td>2026</td></tr>
+<tr class="cert-key"><td>C_ACT — Project Manager, SAP Activate</td><td>2026</td></tr>
 <tr><td class="cert-area" rowspan="4">Microsoft</td><td>AZ-900 — Azure Fundamentals</td><td>2026</td></tr>
 <tr><td>AI-901 — Azure AI Fundamentals</td><td>2026</td></tr>
 <tr><td>DP-900 — Azure Data Fundamentals</td><td>2026</td></tr>
@@ -101,8 +102,8 @@ import photos from '../data/photos.json';
 <tr><td class="cert-area">Cloud / AI</td><td>AWS Certified AI Practitioner (AIF-C01); Google Cloud Generative AI Leader</td><td>2026 / 2025</td></tr>
 <tr><td class="cert-area">AI</td><td>Generative AI Passport （生成AIパスポート）</td><td>2026</td></tr>
 <tr><td class="cert-area">IT</td><td>Fundamental Information Technology Engineer Examination （基本情報技術者）</td><td>2024</td></tr>
-<tr><td class="cert-area" rowspan="2">Production</td><td>Production Management Specialist, Grade 2 — Operations</td><td>2025</td></tr>
-<tr><td>Production Management Specialist, Grade 2 — Planning</td><td>2025</td></tr>
+<tr class="cert-key"><td class="cert-area" rowspan="2">Production</td><td>Production Management Specialist, Grade 2 — Operations</td><td>2025</td></tr>
+<tr class="cert-key"><td>Production Management Specialist, Grade 2 — Planning</td><td>2025</td></tr>
 </table>
       </div>
       <div class="honours-group">
@@ -123,7 +124,7 @@ import photos from '../data/photos.json';
       </div>
       <div class="honours-group">
         <div class="honours-label">Languages</div>
-        <p style="font-size:15px">Chinese (native) · Japanese (JLPT N1)</p>
+        <p style="font-size:15px">Chinese (native) · Japanese (JLPT N1) · English (technical reading and writing; this page and my project documentation are in English)</p>
       </div>
     </section>
     <section id="personal-projects">
@@ -132,7 +133,7 @@ import photos from '../data/photos.json';
  <p class="project-status">Personal research · Open Agent Hackathon 2026 entry · Still iterated in December 2026 · Not a commercial product</p>
       <p class="lede">Right-click a bar — or an idle gap — on a fab Gantt chart and ask “why?”.</p>
       <p>The measured scenario spans <strong>2,113 lots and 264 Q-time constraints</strong>. Some idle gaps protect a downstream Q-time window, but the chart alone does not say which. ResiliMES-AI records the reasons behind scheduling decisions and answers on the chart itself: a rule kernel makes the scheduling decisions, the AI drafts explanations, and code checks the numbers in those explanations against the decision record.</p>
- <p>The results below come from the project’s measured scenarios, not from production operation.</p>
+ <p>The results below come from the project’s measured scenarios, not from production operation. Since the hackathon, the repository has grown a governance layer: a versioned parameter pack for scheduling thresholds, G0–G7 decision gates recorded per decision, and shadow comparison that re-evaluates decisions under a second parameter pack without changing the run. The repository carries 1,129 test functions (December 2026).</p>
       <figure class="flagship-card">
         <div class="shot">
           <div class="step">1 — Right-click a bar or gap</div>
@@ -168,13 +169,13 @@ import photos from '../data/photos.json';
         <p>A browser life-simulation game about the road not taken — live one life, then see the parallel life that might have been. Live and actively iterated in December 2026.</p>
       </div>
       <div class="work">
-        <h3>pmo-kit <span class="tag grey">Public</span></h3>
+        <h3><a href="https://github.com/Toygaolingxiao/pmo-kit">pmo-kit</a> <span class="tag grey">Public</span></h3>
         <p>A local-first PMO workbench: one human-readable <i>project-plan.json</i> drives WBS, progress, RAID, and issues — and renders HTML, CSV, Mermaid Gantt charts, and weekly status drafts.</p>
       </div>
     </section>
     <section id="writing">
       <div class="sec-head"><span class="num">05.</span><h2>Writing</h2></div>
-      <p style="font-size:15px">Essays in Japanese on note, as <b>高江 Takae</b> — production planning, AI agents, and verification.</p>
+      <p style="font-size:15px">Essays in Japanese on note, as <b>高江 Takae</b>, since November 2026 — production planning, AI agents, and verification.</p>
       <ul class="facts">
         <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a> — one diagram for the SAP PP / APS / MES boundary; launch essay of the 『生産計画』 magazine (Nov 2026)</li>
         <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a> — the AI review Skill, part 2: the real work starts after acceptance (Nov 2026)</li>

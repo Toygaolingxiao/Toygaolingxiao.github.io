@@ -11,7 +11,7 @@ import photos from '../../data/photos.json';
 <div class="sec-head"><span class="num">01.</span><h2>自己紹介</h2></div>
 <p class="lede">製造業の生産システムを、長く現場側で作ってきました。</p>
 <p>ソニーセミコンダクタマニュファクチャリングに <strong>7.25 年</strong>在籍し、MES の開発・運用（2019–2025）と AI スケジューリングシステムの開発（2025–2026）に携わりました。生産技術部門 <strong>部門長賞</strong>を受賞しています。現在は <strong>BayCurrent Consulting のシニアコンサルタント</strong>として、小売業向け POS システム刷新の方式設計を担当しています。</p>
-<p>2026 年にコンサルティングへ移ったのは、一つの製造現場の中だけでなく、生産計画、業務システム方式設計、AI エージェントの検証を横断して取り組むためです。</p>
+<p>2026 年にコンサルティングへ移ったのは、一社の中だけでは得られない視野を広げるためです。他業界のシステムの作り方と、コンサルティングの進め方を学びたいと考えました。前職への不満によるものではありません。</p>
 <p>POS 案件と並行して、業務システムの方式設計レビューを支援する AI Review Skill を設計・実装し、2026 年 12 月に顧客側の AI レビュー基盤へ引き渡しました。自動開発 Agent は現在、設計と実装を進めている段階です。</p>
 <p>AI をどこに置くかは、デモではなく実測で決めたいと考えています。ルールベースラインと同条件で測り、結果が伴わない場所では、AI に判断ではなく説明を担わせる——これが私の設計方針です。</p>
 <div class="domains">
@@ -40,6 +40,7 @@ import photos from '../../data/photos.json';
           <li>Sony AIスケジューラ（2025–2026、5名体制の技術リード）— 24時間シミュレーションを<b>20分以上</b>から<b>5分以内</b>へ、制約判定コアを<b>約2時間</b>から<b>3.7秒</b>へ短縮（Rust）</li>
           <li>LITHOスタンドアロン化（2021–2025、最大30名体制のサブリーダー）— チーム成果として稼働効率<b>3倍</b>、無遅延で完遂</li>
           <li>グローバル半導体メーカーとの共同タスクフォース（2023）— ブリッジエンジニアリングと技術通訳を担当し、リードタイム<b>−25%</b>、デイリー生産数<b>+61%</b>に貢献</li>
+          <li>ベイカレント AI Review Skill（2026）— レポートの引用を原文と機械照合、自動テスト<b>205件</b>、2026年12月に顧客側AIレビュー基盤へ正式引き渡し</li>
         </ul>
       </div>
       <div class="xp" id="baycurrent">
@@ -62,7 +63,7 @@ import photos from '../../data/photos.json';
           <li>製造制約判定のコアロジックをRust（PyO3）で再構築し、重計算処理時間を従来の約2時間から3.7秒へ短縮。</li>
           <li>深層強化学習（GRPO）を用いた次世代AIスケジューラの要件定義・アーキテクチャ設計・データインフラ設計を主導。半導体製造における32項目の制約条件をモデル化し、入力データを99ファイル・6DBテーブルから集約。</li>
           <li>製造データのリアルタイム解析・可視化Webシステム（ガントチャート、WIPヒートマップ、流動予測、ボトルネック特定）を構築し、部署内へ展開。</li>
- <li>AIスケジューラ出力の可視化・解析・制約検証を行う Schedule_Viewer（Django + Rust）を構築。</li>
+ <li>Schedule_Viewer（Django + Rust）を構築し、部署内の運用でAIスケジューラ出力の可視化・解析（ガントチャート、WIPヒートマップ、流動予測、ボトルネック特定）と製造制約に対する検証に使用。</li>
         </ul>
       </div>
       <div class="xp">
@@ -89,11 +90,11 @@ import photos from '../../data/photos.json';
         <div class="honours-label">資格</div>
 <table class="cert-table">
 <tr><th>分野</th><th>資格</th><th>取得年</th></tr>
-<tr><td class="cert-area" rowspan="5">SAP</td><td>C_TS422 — 生産計画・製造</td><td>2026</td></tr>
+<tr class="cert-key"><td class="cert-area" rowspan="5">SAP</td><td>C_TS422 — 生産計画・製造</td><td>2026</td></tr>
 <tr><td>C_TS452 — 購買</td><td>2026</td></tr>
 <tr><td>C_TS462 — 販売</td><td>2026</td></tr>
 <tr><td>C_ABAPD — ABAP Cloud バックエンド開発</td><td>2026</td></tr>
-<tr><td>C_ACT — SAP Activate プロジェクトマネージャー</td><td>2026</td></tr>
+<tr class="cert-key"><td>C_ACT — SAP Activate プロジェクトマネージャー</td><td>2026</td></tr>
 <tr><td class="cert-area" rowspan="4">Microsoft</td><td>AZ-900 — Azure Fundamentals</td><td>2026</td></tr>
 <tr><td>AI-901 — Azure AI Fundamentals</td><td>2026</td></tr>
 <tr><td>DP-900 — Azure Data Fundamentals</td><td>2026</td></tr>
@@ -101,8 +102,8 @@ import photos from '../../data/photos.json';
 <tr><td class="cert-area">Cloud / AI</td><td>AWS Certified AI Practitioner（AIF-C01）；Google Cloud Generative AI Leader</td><td>2026 / 2025</td></tr>
 <tr><td class="cert-area">AI</td><td>生成AIパスポート</td><td>2026</td></tr>
 <tr><td class="cert-area">IT</td><td>基本情報技術者</td><td>2024</td></tr>
-<tr><td class="cert-area" rowspan="2">生産管理</td><td>2級生産管理オペレーションスペシャリスト</td><td>2025</td></tr>
-<tr><td>2級生産管理プランニングスペシャリスト</td><td>2025</td></tr>
+<tr class="cert-key"><td class="cert-area" rowspan="2">生産管理</td><td>2級生産管理オペレーションスペシャリスト</td><td>2025</td></tr>
+<tr class="cert-key"><td>2級生産管理プランニングスペシャリスト</td><td>2025</td></tr>
 </table>
       </div>
       <div class="honours-group">
@@ -123,7 +124,7 @@ import photos from '../../data/photos.json';
       </div>
       <div class="honours-group">
         <div class="honours-label">語学</div>
-        <p style="font-size:15px">中国語（母国語）· 日本語（JLPT N1）</p>
+        <p style="font-size:15px">中国語（母国語）· 日本語（JLPT N1）· 英語（技術文書の読み書き。本ページとプロジェクト文書は英語で作成）</p>
       </div>
     </section>
     <section id="personal-projects">
@@ -132,7 +133,7 @@ import photos from '../../data/photos.json';
  <p class="project-status">個人研究 · Open Agent Hackathon 2026 出品作 · 2026年12月も継続開発中 · 非商用</p>
       <p class="lede">fab のガントチャート上のバーや空き時間を右クリックして「なぜ？」と聞けるシステムです。</p>
       <p>実測シナリオは <strong>2,113 ロット、264 件の Q-time 制約</strong>に及びます。空き時間の中には、下流の Q-time を守るための意図的な判断も含まれます。スケジューリングの判断はルールが行い理由を記録し、AI は説明文を作成します。説明内の数字は判断記録とコードで照合します。</p>
- <p>以下の結果は本プロジェクトの実測シナリオによるもので、生産環境での運用結果ではありません。</p>
+ <p>以下の結果は本プロジェクトの実測シナリオによるもので、生産環境での運用結果ではありません。ハッカソン後、リポジトリにはガバナンス層が加わりました。スケジューリング閾値のバージョン管理されたパラメータパック、判断ごとに記録される G0–G7 の判断ゲート、そして実行を変えずに別パラメータで判断を再評価するシャドウ比較です。テスト関数は 1,129 件あります（2026年12月時点）。</p>
       <figure class="flagship-card">
         <div class="shot">
           <div class="step">1 — バーや空き時間を右クリック</div>
@@ -167,13 +168,13 @@ import photos from '../../data/photos.json';
         <p>選ばなかった人生を「影」として見せる、ブラウザ人生シミュレーションゲーム。公開中で、2026年12月も継続開発しています。</p>
       </div>
  <div class="work">
-<h3>pmo-kit <span class="tag grey">公開</span></h3>
+<h3><a href="https://github.com/Toygaolingxiao/pmo-kit">pmo-kit</a> <span class="tag grey">公開</span></h3>
 <p>ローカルファーストの PMO ワークベンチ。人間が読める <i>project-plan.json</i> 一つで WBS、進捗、RAID、課題を管理し、HTML、CSV、Mermaid ガントチャート、週次ステータス原稿を生成します。</p>
 </div>
     </section>
     <section id="writing">
       <div class="sec-head"><span class="num">05.</span><h2>執筆</h2></div>
-      <p style="font-size:15px">note にて「高江 Takae」名義で執筆。生産計画、AIエージェント、検証をテーマにしています。</p>
+      <p style="font-size:15px">2026年11月より note にて「高江 Takae」名義で執筆。生産計画、AIエージェント、検証をテーマにしています。</p>
       <ul class="facts">
         <li><a href="https://note.com/toy_takae/n/ne4e5317a712f">SAP PP・APS・MES の連携を 1 枚に描いて、決めた境界と残った 3 つの論点</a>（2026年11月、マガジン『生産計画』創刊号）</li>
         <li><a href="https://note.com/toy_takae/n/n8001ff660465">AIレビューSkillは、「合格」してからが本番だった</a>（2026年11月）</li>
