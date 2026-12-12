@@ -153,8 +153,7 @@ ul.facts b{color:var(--ink)}
 .cert-table td{color:var(--ink)}
 .cert-table td.cert-area{white-space:normal;color:var(--accent);font-weight:600;width:112px}
 .cert-table td:last-child{white-space:nowrap;color:var(--muted);width:64px}
-.cert-table tr.cert-key td{background:var(--panel)}
-.cert-table tr.cert-key td:not(.cert-area):not(:last-child){font-weight:600}
+.cert-table tr.cert-key td:not(.cert-area):not(:last-child){background:var(--panel);font-weight:600}
 .skills-grid{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;max-width:640px;font-size:15px;margin:8px 0 18px}
 .skills-grid dt{color:var(--accent);font-weight:600}
 .skills-grid dd{color:var(--muted)}
